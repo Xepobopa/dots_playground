@@ -52,13 +52,13 @@ class NeuralNetwork:
 
     def backward(self, x: np.ndarray, y: np.ndarray):
         prob = self.forward(x)
-        grad_z_output = (prob - y) / y.shape[0] # y.shape[0] is just len(y)
-        grad_W2 = grad_z_output.T @ self.a_hidden
-        grad_b2 = grad_z_output.sum(axis=0, keepdims=True)
+        grad_z_output = prob - y
+        grad_W2 = (grad_z_output.T @ self.a_hidden) / y.shape[0]
+        grad_b2 = (grad_z_output.sum(axis=0, keepdims=True)) / y.shape[0]
         grad_a_hidden = grad_z_output @ self.W2
         grad_z_hidden = grad_a_hidden * self.activate_derivative()
-        grad_W1 = grad_z_hidden.T @ x
-        grad_b1 = grad_z_hidden.sum(axis=0, keepdims=True)
+        grad_W1 = (grad_z_hidden.T @ x) / y.shape[0]
+        grad_b1 = (grad_z_hidden.sum(axis=0, keepdims=True)) / y.shape[0]
         return grad_W2, grad_b2, grad_W1, grad_b1
 
     def train_step(self, x: np.ndarray, y: np.ndarray) -> float:
