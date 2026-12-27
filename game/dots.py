@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from typing import Iterator
 
 
 class Dot:
@@ -17,6 +18,9 @@ class Dot:
 class Dots:
     def __init__(self) -> None:
         self.dots = []
+
+    def __iter__(self) -> Iterator[Dot]:
+        return iter(self.dots)
 
     def add(self, dot: Dot) -> None:
         self.dots.append(dot)

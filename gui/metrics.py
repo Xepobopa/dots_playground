@@ -22,12 +22,15 @@ class Metrics:
         text_surface = self.font.render(text, True, (255, 255, 255))
         self.surface.blit(text_surface, (x, y))
 
-    def draw(self, screen: pygame.Surface, dots: Dots) -> None:
+    def draw(self, screen: pygame.Surface, dots: Dots, loss: float | None) -> None:
         self.surface.fill(COLOR_METRICS)
         self.draw_text("AI Playground", METRICS_SIZE[0] // 2 - 80, 20)
         self.draw_text(f"Dots: {dots.len()}", 20, 50)
         self.draw_text(f"Orange Dots: {dots.count_by_color(COLOR_ORANGE)}", 20, 80)
         self.draw_text(f"Blue Dots: {dots.count_by_color(COLOR_BLUE)}", 20, 110)
+
+        self.draw_text(f"Loss: {f'{loss:.4f}' if loss is not None else 'None'}", 20, 150)
+
         self.clear_button.draw(self.surface)
         self.undo_button.draw(self.surface)
         screen.blit(self.surface, (0, 0))
